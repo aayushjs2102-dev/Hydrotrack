@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "666120722110",
+    "project_id": "hydrotrack-14299",
+    "storage_bucket": "hydrotrack-14299.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:666120722110:android:22374b98366c4eabc230ef",
+        "android_client_info": {
+          "package_name": "com.hydrotrack.hydro_track"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "666120722110-usm462qatq8vemu1cbj6g82foid369vq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hydrotrack.hydro_track",
+            "certificate_hash": "6bad41bf75eb7a2af14955465b5419ed61509b0f"
+          }
+        },
+        {
+          "client_id": "666120722110-vn6att23q0as4nfjae4keiavqrv4ghvi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnDYb5ZycDjyoxEGoJkP6nei65vz9JnTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "666120722110-vn6att23q0as4nfjae4keiavqrv4ghvi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HydroTrack - Log Water</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#94ccff",
+                        "on-primary-fixed-variant": "#004b74",
+                        "tertiary": "#006a43",
+                        "primary-fixed": "#cde5ff",
+                        "secondary": "#00687b",
+                        "surface-container": "#e2efff",
+                        "tertiary-container": "#008656",
+                        "tertiary-fixed-dim": "#49df9b",
+                        "surface-container-low": "#ecf4ff",
+                        "on-surface": "#0e1d29",
+                        "on-secondary-container": "#005f70",
+                        "primary-container": "#007aba",
+                        "on-tertiary-fixed": "#002112",
+                        "inverse-primary": "#94ccff",
+                        "on-secondary-fixed": "#001f26",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#f6fff6",
+                        "on-error": "#ffffff",
+                        "outline": "#707882",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#daeafc",
+                        "tertiary-fixed": "#6bfcb6",
+                        "on-tertiary-fixed-variant": "#005233",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9ff",
+                        "background": "#f7f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006398",
+                        "secondary-fixed-dim": "#4ad7f7",
+                        "surface-variant": "#d5e4f6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fdfcff",
+                        "on-surface-variant": "#3f4850",
+                        "inverse-surface": "#23323f",
+                        "on-primary-fixed": "#001d32",
+                        "surface-dim": "#ccdced",
+                        "inverse-on-surface": "#e7f2ff",
+                        "on-background": "#0e1d29",
+                        "secondary-container": "#52dcfd",
+                        "primary": "#006195",
+                        "on-secondary-fixed-variant": "#004e5d",
+                        "secondary-fixed": "#adecff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-container-highest": "#d5e4f6",
+                        "on-tertiary": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(205, 229, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hydro-shadow {
+            box-shadow: 0px 20px 40px rgba(0, 97, 149, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen">
+<!-- Background Dashboard (Faded/Blurred for Modal Context) -->
+<div class="fixed inset-0 z-0 overflow-hidden opacity-40 grayscale-[20%] pointer-events-none">
+<header class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<h1 class="text-[#006195] font-headline font-extrabold text-2xl tracking-tighter">HydroTrack</h1>
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+</header>
+<main class="px-6 pt-4">
+<div class="mb-12">
+<span class="font-label text-xs uppercase tracking-widest text-outline">Daily Progress</span>
+<h2 class="font-headline font-bold text-4xl text-on-surface mt-2">1,250<span class="text-xl font-medium text-outline ml-2">/ 2,500 ml</span></h2>
+</div>
+<!-- Mock Bento Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="h-48 bg-surface-container-low rounded-lg p-4"></div>
+<div class="h-32 bg-surface-container-highest rounded-lg p-4"></div>
+<div class="h-32 bg-surface-container-highest rounded-lg p-4 -mt-16"></div>
+<div class="h-48 bg-surface-container-low rounded-lg p-4"></div>
+</div>
+</main>
+</div>
+<!-- Backdrop Overlay -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-sm z-40"></div>
+<!-- Draggable Bottom Sheet / Modal -->
+<div class="fixed inset-x-0 bottom-0 z-50 flex justify-center items-end px-0 sm:px-4 sm:pb-4">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-xl sm:rounded-lg hydro-shadow overflow-hidden border-t sm:border border-outline-variant/15 flex flex-col">
+<!-- Sheet Handle -->
+<div class="w-full flex justify-center py-4">
+<div class="w-10 h-1.5 rounded-full bg-outline-variant/40"></div>
+</div>
+<!-- Header -->
+<div class="px-8 pb-6 text-center">
+<h2 class="font-headline font-extrabold text-2xl tracking-tight text-on-surface">Log Intake</h2>
+<p class="font-label text-sm text-outline mt-1">Stay hydrated, stay refreshed.</p>
+</div>
+<!-- Content Area -->
+<div class="px-8 pb-10 space-y-8">
+<!-- Beverage Chips (Asymmetric/Fluid Layout) -->
+<div>
+<span class="font-label text-[11px] uppercase tracking-[0.15em] text-outline block mb-4">Beverage Type</span>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-primary text-on-primary font-medium transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+<span class="text-sm">Water</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">energy_savings_leaf</span>
+<span class="text-sm">Tea</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">coffee</span>
+<span class="text-sm">Coffee</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">nutrition</span>
+<span class="text-sm">Juice</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="text-sm">Sports Drink</span>
+</button>
+</div>
+</div>
+<!-- Amount Stepper -->
+<div class="bg-surface-container-low rounded-lg p-8 flex flex-col items-center justify-center">
+<span class="font-label text-[11px] uppercase tracking-[0.15em] text-outline mb-4">Total Amount</span>
+<div class="flex items-center justify-between w-full max-w-[240px]">
+<button class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary transition-transform active:scale-90">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="text-center">
+<span class="font-headline font-extrabold text-5xl text-on-surface tracking-tighter">250</span>
+<span class="block font-label text-sm text-outline-variant font-bold">ML</span>
+</div>
+<button class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary transition-transform active:scale-90">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Inputs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Timestamp -->
+<div class="relative">
+<label class="font-label text-[11px] uppercase tracking-[0.15em] text-outline block mb-2 px-1">Timestamp</label>
+<div class="group relative flex items-center bg-surface-container-low rounded-lg px-4 py-3 focus-within:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary mr-3 text-[20px]">schedule</span>
+<input class="bg-transparent border-none p-0 text-sm font-medium focus:ring-0 text-on-surface w-full" readonly="" type="text" value="Now"/>
+</div>
+<div class="absolute bottom-0 left-4 right-4 h-[2px] bg-primary scale-x-0 group-focus-within:scale-x-100 transition-transform origin-left"></div>
+</div>
+<!-- Notes -->
+<div class="relative">
+<label class="font-label text-[11px] uppercase tracking-[0.15em] text-outline block mb-2 px-1">Notes</label>
+<div class="group relative flex items-center bg-surface-container-low rounded-lg px-4 py-3 focus-within:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary mr-3 text-[20px]">edit_note</span>
+<input class="bg-transparent border-none p-0 text-sm font-medium focus:ring-0 text-on-surface-variant placeholder:text-outline-variant/60 w-full" placeholder="Optional notes..." type="text"/>
+</div>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-5 rounded-xl shadow-xl shadow-primary/20 flex items-center justify-center gap-3 transition-transform active:scale-[0.98] mt-4">
+<span class="material-symbols-outlined" data-weight="fill">add_circle</span>
+<span class="font-label text-md uppercase tracking-widest">Add Intake</span>
+</button>
+</div>
+<!-- Bottom Margin for Mobile -->
+<div class="h-4 sm:hidden"></div>
+</div>
+</div>
+<!-- Shared Navigation Component (Reference from JSON) -->
+<!-- Suppressed due to "Task-Focused" rule: This is a sub-page/modal context -->
+<!-- Image placeholder for aesthetic bleed through (Decorative) -->
+<div class="fixed -bottom-48 -right-48 w-96 h-96 opacity-10 pointer-events-none">
+<img alt="water surface" class="w-full h-full object-cover rounded-full" data-alt="abstract macro photography of clean water ripples with soft blue lighting and high key highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI17YfMRkmLYJ88kLhm2qxBSYmMlV0uPDaC-j4kGWsxPX5GRti1AQI94tSSEC86rxe35_rCDHkJuCFX71vb37KX9GnOPVZrLkPX2-7QIdEF0WaGuuc6U9XT_uYBPG-pAgAhsbfFp5460kbNQ2d8p-cHe0WxYET_zA61BEiTkCodI_vjwVKW1YKbtOdxfcw2Va0Ujk3DPcAMj74MnUr1oQO5ORw7qrUtnBocL9YydqAzgHJlj3o6t0Tvtt72dyIx1rYb7T0K4EpAepE"/>
+</div>
+</body></html>

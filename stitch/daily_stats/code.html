@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HydroTrack - Daily Stats</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#94ccff",
+              "on-primary-fixed-variant": "#004b74",
+              "tertiary": "#006a43",
+              "primary-fixed": "#cde5ff",
+              "secondary": "#00687b",
+              "surface-container": "#e2efff",
+              "tertiary-container": "#008656",
+              "tertiary-fixed-dim": "#49df9b",
+              "surface-container-low": "#ecf4ff",
+              "on-surface": "#0e1d29",
+              "on-secondary-container": "#005f70",
+              "primary-container": "#007aba",
+              "on-tertiary-fixed": "#002112",
+              "inverse-primary": "#94ccff",
+              "on-secondary-fixed": "#001f26",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9ff",
+              "on-error-container": "#93000a",
+              "on-tertiary-container": "#f6fff6",
+              "on-error": "#ffffff",
+              "outline": "#707882",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#daeafc",
+              "tertiary-fixed": "#6bfcb6",
+              "on-tertiary-fixed-variant": "#005233",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9ff",
+              "background": "#f7f9ff",
+              "on-primary": "#ffffff",
+              "surface-tint": "#006398",
+              "secondary-fixed-dim": "#4ad7f7",
+              "surface-variant": "#d5e4f6",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#fdfcff",
+              "on-surface-variant": "#3f4850",
+              "inverse-surface": "#23323f",
+              "on-primary-fixed": "#001d32",
+              "surface-dim": "#ccdced",
+              "inverse-on-surface": "#e7f2ff",
+              "on-background": "#0e1d29",
+              "secondary-container": "#52dcfd",
+              "primary": "#006195",
+              "on-secondary-fixed-variant": "#004e5d",
+              "secondary-fixed": "#adecff",
+              "outline-variant": "#bfc7d2",
+              "surface-container-highest": "#d5e4f6",
+              "on-tertiary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-transition {
+            transition: background-color 0.3s ease;
+        }
+        .glass-module {
+            background: rgba(213, 228, 246, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hydro-shadow {
+            box-shadow: 0px 20px 40px rgba(0, 97, 149, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<header class="docked full-width top-0 z-40 tonal-transition bg-[#ecf4ff]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Portrait of a young man smiling with a blurred outdoor background, soft natural lighting, high-end photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_xeBDMo26tkM6dLGvqwDPCT7lpMgfMuP_UAbwiU6Dd2idHOVCro53Jn_u7bOpNoYk4O2gi92cr9hg2tVZVSCFY07jj_GQt08MXCs39rmowculYQwOgA7OewbyeD4edBtzZhuamL1tU2pt4aRHRS9pv1YK99xdkVjmZyHKTzn42jj7GIolE0Taia9YF_-jThuR0dAQmlKRX4Q9XITgJyGH6yWZxzJmOS5Q-Cg-hjKN8eLMH8VEDJ-nJOgDj1HPAFcqrTyCmkuAZNMT"/>
+</div>
+<h1 class="font-headline font-extrabold text-2xl tracking-tighter text-[#006195]">HydroTrack</h1>
+</div>
+<button class="text-[#006195] hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 mt-8">
+<!-- Header & Date Navigation -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+<div>
+<span class="font-label text-xs uppercase tracking-[0.2em] text-outline mb-1 block">Analytics</span>
+<h2 class="font-headline font-extrabold text-4xl text-primary">Daily Vitality</h2>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-xl p-1 self-start md:self-center">
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="px-6 py-1 text-on-surface font-semibold bg-white rounded-lg shadow-sm">
+                    Today
+                </div>
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Bento Grid Stats Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Progress Circle Hero Card -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-lg p-8 hydro-shadow flex flex-col md:flex-row items-center gap-10 relative overflow-hidden">
+<!-- Background decorative wave -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-fixed opacity-20 rounded-full blur-3xl"></div>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Progress SVG -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="url(#gradient)" stroke-dasharray="552" stroke-dashoffset="220" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#006195"></stop>
+<stop offset="100%" stop-color="#007aba"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline font-bold text-5xl text-primary">60%</span>
+<span class="font-label text-[10px] uppercase tracking-widest text-outline">Reached</span>
+</div>
+</div>
+<div class="flex-1 space-y-6">
+<div class="bg-tertiary-container/10 border border-tertiary-container/10 px-4 py-2 rounded-full inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="text-tertiary font-bold text-sm">5 Day Streak</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-outline">Intake</p>
+<p class="font-headline text-3xl font-extrabold text-on-surface">1200<span class="text-sm font-medium ml-1">ml</span></p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-outline">Daily Goal</p>
+<p class="font-headline text-3xl font-extrabold text-primary">2000<span class="text-sm font-medium ml-1">ml</span></p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                        Excellent hydration flow! You are <span class="text-primary font-bold">800ml</span> away from your optimal hydration goal for today.
+                    </p>
+</div>
+</div>
+<!-- Beverage Breakdown Card (Donut Chart representation) -->
+<div class="bg-surface-container-low rounded-lg p-8 flex flex-col justify-between">
+<h3 class="font-headline font-bold text-xl text-primary-container">Beverage Type</h3>
+<div class="py-6 flex justify-center">
+<div class="relative w-32 h-32">
+<!-- Simple visual representation of donut chart -->
+<div class="w-full h-full rounded-full border-[12px] border-primary" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%);"></div>
+<div class="absolute inset-0 w-full h-full rounded-full border-[12px] border-secondary" style="clip-path: polygon(50% 50%, 0% 50%, 0% 0%, 50% 0%);"></div>
+<div class="absolute inset-0 w-full h-full rounded-full border-[12px] border-tertiary" style="clip-path: polygon(50% 50%, 50% 0%, 10% 0%);"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-sm font-medium">Water</span>
+</div>
+<span class="text-sm font-bold">75%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-sm font-medium">Tea</span>
+</div>
+<span class="text-sm font-bold">15%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-sm font-medium">Coffee</span>
+</div>
+<span class="text-sm font-bold">10%</span>
+</div>
+</div>
+</div>
+<!-- Hourly Distribution Bar Chart -->
+<div class="md:col-span-3 bg-surface-container-highest rounded-lg p-8 relative overflow-hidden">
+<div class="flex justify-between items-end mb-8">
+<h3 class="font-headline font-bold text-xl text-primary">Hourly Intake</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] uppercase font-bold tracking-tighter text-outline">AM</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-[10px] uppercase font-bold tracking-tighter text-outline">PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-end justify-between h-48 gap-1 md:gap-4 overflow-x-auto custom-scrollbar">
+<!-- 24-hour bars representation -->
+<!-- Loop mockup for hours -->
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-surface-container rounded-full h-4"></div>
+<span class="text-[9px] mt-2 text-outline">00h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-surface-container rounded-full h-2"></div>
+<span class="text-[9px] mt-2 text-outline">03h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-primary-fixed-dim rounded-full h-12"></div>
+<span class="text-[9px] mt-2 text-outline">06h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-primary-container rounded-full h-32"></div>
+<span class="text-[9px] mt-2 text-outline">09h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-primary rounded-full h-40"></div>
+<span class="text-[9px] mt-2 text-outline">12h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-secondary rounded-full h-24"></div>
+<span class="text-[9px] mt-2 text-outline">15h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-tertiary rounded-full h-16"></div>
+<span class="text-[9px] mt-2 text-outline">18h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-primary-container rounded-full h-20"></div>
+<span class="text-[9px] mt-2 text-outline">21h</span>
+</div>
+<div class="flex flex-col items-center flex-1 min-w-[12px]">
+<div class="w-full bg-surface-container rounded-full h-6"></div>
+<span class="text-[9px] mt-2 text-outline">23h</span>
+</div>
+</div>
+</div>
+<!-- Detailed Log List -->
+<div class="md:col-span-3">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-bold text-2xl text-on-surface">Recent Logs</h3>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Log Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group hover:bg-white transition-all">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Sparkling Water</h4>
+<p class="text-xs text-outline uppercase tracking-widest mt-0.5">Hydration Peak</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-extrabold text-xl text-primary">500ml</p>
+<p class="text-xs text-outline">12:45 PM</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group hover:bg-white transition-all">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="local_cafe">local_cafe</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Green Tea</h4>
+<p class="text-xs text-outline uppercase tracking-widest mt-0.5">Metabolism Boost</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-extrabold text-xl text-primary">300ml</p>
+<p class="text-xs text-outline">10:15 AM</p>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group hover:bg-white transition-all">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="coffee">coffee</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Black Coffee</h4>
+<p class="text-xs text-outline uppercase tracking-widest mt-0.5">Morning Ritual</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-extrabold text-xl text-primary">250ml</p>
+<p class="text-xs text-outline">08:30 AM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/60 backdrop-blur-xl rounded-t-[3rem] shadow-[0px_-10px_30px_rgba(0,97,149,0.05)]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#006195] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home_app_logo">home_app_logo</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Home</span>
+</a>
+<!-- Stats (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#cde5ff]/60 text-[#006195] rounded-full px-5 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="equalizer">equalizer</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Stats</span>
+</a>
+<!-- Reminders -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#006195] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Reminders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#006195] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

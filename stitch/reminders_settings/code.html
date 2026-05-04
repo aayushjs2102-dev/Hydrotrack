@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HydroTrack - Reminders Settings</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#94ccff",
+              "on-primary-fixed-variant": "#004b74",
+              "tertiary": "#006a43",
+              "primary-fixed": "#cde5ff",
+              "secondary": "#00687b",
+              "surface-container": "#e2efff",
+              "tertiary-container": "#008656",
+              "tertiary-fixed-dim": "#49df9b",
+              "surface-container-low": "#ecf4ff",
+              "on-surface": "#0e1d29",
+              "on-secondary-container": "#005f70",
+              "primary-container": "#007aba",
+              "on-tertiary-fixed": "#002112",
+              "inverse-primary": "#94ccff",
+              "on-secondary-fixed": "#001f26",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9ff",
+              "on-error-container": "#93000a",
+              "on-tertiary-container": "#f6fff6",
+              "on-error": "#ffffff",
+              "outline": "#707882",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#daeafc",
+              "tertiary-fixed": "#6bfcb6",
+              "on-tertiary-fixed-variant": "#005233",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9ff",
+              "background": "#f7f9ff",
+              "on-primary": "#ffffff",
+              "surface-tint": "#006398",
+              "secondary-fixed-dim": "#4ad7f7",
+              "surface-variant": "#d5e4f6",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#fdfcff",
+              "on-surface-variant": "#3f4850",
+              "inverse-surface": "#23323f",
+              "on-primary-fixed": "#001d32",
+              "surface-dim": "#ccdced",
+              "inverse-on-surface": "#e7f2ff",
+              "on-background": "#0e1d29",
+              "secondary-container": "#52dcfd",
+              "primary": "#006195",
+              "on-secondary-fixed-variant": "#004e5d",
+              "secondary-fixed": "#adecff",
+              "outline-variant": "#bfc7d2",
+              "surface-container-highest": "#d5e4f6",
+              "on-tertiary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-morphism {
+        background: rgba(205, 229, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .hydro-shadow {
+        box-shadow: 0px 20px 40px rgba(0, 97, 149, 0.08);
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        background: #006195;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 4px solid #ffffff;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar Shell -->
+<header class="bg-[#f7f9ff] dark:bg-slate-950 sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional woman with a friendly expression in soft, natural studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjAwP547woBBA1YS3Et4lcKLBHxiQvfl26Aj0qLkFqQ86HLvftkPfpo2b64PRk8vDouF9Yeu5lmMaMx9kkRA5sfG_qFOzSD3aRqSPS5ucxp1y-QU_ANCsbyqub07vI9ArRw2DXvVGsniLzxB7aatphDpH-Injqvn0tkU8oxUARb8XWtgA7P4FgbCTg3MjGPzghFeh_mWRPeXpXl1VTGUcRNWnTsbE1uJrfugled7jBNgc_4FFEmBSO5NIKpWY6BXWUM0ipRk6LryrT"/>
+</div>
+<h1 class="text-[#006195] dark:text-sky-300 font-extrabold text-2xl tracking-tighter font-headline">HydroTrack</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 py-8">
+<!-- Editorial Header Section -->
+<section class="mb-12">
+<span class="font-label text-primary font-bold tracking-widest text-[10px] uppercase block mb-2">Configuration</span>
+<h2 class="font-headline text-4xl font-extrabold text-on-surface leading-tight">Reminders<br/><span class="text-primary-container">Settings</span></h2>
+</section>
+<!-- Master Toggle Card -->
+<div class="bg-surface-container-lowest rounded-lg p-6 hydro-shadow mb-6 flex items-center justify-between">
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface">Enable Reminders</h3>
+<p class="text-on-surface-variant text-sm mt-1">Receive notifications to stay hydrated</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Smart Reminders Slider -->
+<section class="mb-10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline text-xl font-bold">Smart Reminders</h3>
+<span class="text-primary font-bold font-headline">Every 2 Hours</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8">
+<input class="w-full h-2 bg-surface-variant rounded-full appearance-none cursor-pointer accent-primary" max="4" min="1" step="0.5" type="range" value="2"/>
+<div class="flex justify-between mt-4 text-[10px] font-bold tracking-widest uppercase text-outline">
+<span>1 Hour</span>
+<span>2.5 Hours</span>
+<span>4 Hours</span>
+</div>
+</div>
+</section>
+<!-- Days Selector Chips -->
+<section class="mb-10">
+<h3 class="font-headline text-xl font-bold mb-6">Repeat Days</h3>
+<div class="flex justify-between gap-2">
+<!-- Day Chips -->
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">M</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">T</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">W</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">T</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">F</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-sm">S</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-sm">S</button>
+</div>
+</section>
+<!-- Custom Schedule List -->
+<section class="mb-10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline text-xl font-bold">Custom Schedule</h3>
+<button class="text-primary font-bold text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    Add Time
+                </button>
+</div>
+<div class="space-y-4">
+<!-- Time Item 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<div>
+<span class="font-headline text-lg font-bold">08:00 AM</span>
+<span class="text-outline text-xs block uppercase tracking-wider font-bold">Morning Kickoff</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Time Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<div>
+<span class="font-headline text-lg font-bold">11:30 AM</span>
+<span class="text-outline text-xs block uppercase tracking-wider font-bold">Pre-Lunch</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Time Item 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<div>
+<span class="font-headline text-lg font-bold">03:00 PM</span>
+<span class="text-outline text-xs block uppercase tracking-wider font-bold">Afternoon Refresh</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Do Not Disturb Range -->
+<section class="mb-12">
+<h3 class="font-headline text-xl font-bold mb-6">Quiet Hours</h3>
+<div class="bg-primary-container/10 border border-primary/10 rounded-lg p-6">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="bedtime">bedtime</span>
+<p class="text-on-surface-variant text-sm">Notifications will be muted during your sleep schedule.</p>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-1">Start</span>
+<div class="bg-surface-container-lowest py-3 px-4 rounded-md font-headline font-bold text-center">10:00 PM</div>
+</div>
+<div class="h-px flex-1 bg-outline-variant/30 relative">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-sm bg-background px-2" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="flex-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-1">End</span>
+<div class="bg-surface-container-lowest py-3 px-4 rounded-md font-headline font-bold text-center">07:00 AM</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Save Button -->
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-5 rounded-xl font-headline font-bold text-lg hydro-shadow active:scale-95 transition-all mb-8">
+            Save Reminders
+        </button>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,97,149,0.05)] rounded-t-[3rem]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 transition-all hover:text-[#006195]" href="#">
+<span class="material-symbols-outlined" data-icon="home_app_logo">home_app_logo</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Home</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 transition-all hover:text-[#006195]" href="#">
+<span class="material-symbols-outlined" data-icon="equalizer">equalizer</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Stats</span>
+</a>
+<!-- Reminders (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-[#cde5ff]/60 dark:bg-sky-900/40 text-[#006195] dark:text-sky-200 rounded-full px-5 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Reminders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 transition-all hover:text-[#006195]" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

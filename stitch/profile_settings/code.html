@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HydroTrack - Profile &amp; Settings</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#94ccff",
+              "on-primary-fixed-variant": "#004b74",
+              "tertiary": "#006a43",
+              "primary-fixed": "#cde5ff",
+              "secondary": "#00687b",
+              "surface-container": "#e2efff",
+              "tertiary-container": "#008656",
+              "tertiary-fixed-dim": "#49df9b",
+              "surface-container-low": "#ecf4ff",
+              "on-surface": "#0e1d29",
+              "on-secondary-container": "#005f70",
+              "primary-container": "#007aba",
+              "on-tertiary-fixed": "#002112",
+              "inverse-primary": "#94ccff",
+              "on-secondary-fixed": "#001f26",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9ff",
+              "on-error-container": "#93000a",
+              "on-tertiary-container": "#f6fff6",
+              "on-error": "#ffffff",
+              "outline": "#707882",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#daeafc",
+              "tertiary-fixed": "#6bfcb6",
+              "on-tertiary-fixed-variant": "#005233",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9ff",
+              "background": "#f7f9ff",
+              "on-primary": "#ffffff",
+              "surface-tint": "#006398",
+              "secondary-fixed-dim": "#4ad7f7",
+              "surface-variant": "#d5e4f6",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#fdfcff",
+              "on-surface-variant": "#3f4850",
+              "inverse-surface": "#23323f",
+              "on-primary-fixed": "#001d32",
+              "surface-dim": "#ccdced",
+              "inverse-on-surface": "#e7f2ff",
+              "on-background": "#0e1d29",
+              "secondary-container": "#52dcfd",
+              "primary": "#006195",
+              "on-secondary-fixed-variant": "#004e5d",
+              "secondary-fixed": "#adecff",
+              "outline-variant": "#bfc7d2",
+              "surface-container-highest": "#d5e4f6",
+              "on-tertiary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .glass-card {
+        background: rgba(213, 228, 246, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .hydro-shadow {
+        box-shadow: 0px 20px 40px rgba(0, 97, 149, 0.08);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-[#f7f9ff] dark:bg-slate-950 docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto tonal-transition bg-[#ecf4ff] dark:bg-slate-900">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a smiling athletic man in his late 20s with short hair and clean shave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpw_HQMZqMcrMXb0PIua90v989TbymExSrYwqAScX0IyZu96Xyv9WrWSy1B0WCdaaOIBYBi2EXY58Z_uYAAKKtx-iyQDBkIvV_60EwugOP0ZSx2nZVtwm2XmNHFoMI8RXaCUhTfpriGJoHlW2WCr4yVQ2ejrTs-0vktzjYPh7u_58n_NgLw_3bQLzRctlCZYs7TM179TpsPV3RUplkJ-d0qnqb882M9tlsh4ZY3b0FFQl3k8WnvyeQK37qPRf6JeNLMuwo_DMGA8Ni"/>
+</div>
+<h1 class="text-[#006195] dark:text-sky-300 font-extrabold text-2xl tracking-tighter">HydroTrack</h1>
+</div>
+<button class="text-[#006195] dark:text-sky-400 hover:opacity-80 transition-opacity scale-95 active:duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 mt-12 mb-12">
+<!-- Hero Profile Section -->
+<section class="flex flex-col items-center mb-16 text-center">
+<div class="relative mb-6">
+<div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary">
+<div class="w-full h-full rounded-full border-4 border-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Friendly young man with bright blue eyes smiling warmly at the camera, clean athletic look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgjSY-lkjDsuv8AShmn8gor0PAJRvWK-3JyYN3uUFJ20qBtfjjebPbifV5BaUXAfZGEGfv7T4oSX-0Y6fOaz4tLsPPSlPYubideQbjkrFvWri6gDkuWaZxx53eIraTFBxz6tR6kFXhHp7rWPZY5Xm-wLM5hbn5jHUiccCLuWSN5iRlJAnlXXiBLjXzcaNysZtRPszad9io8Ajbj9ySbDSGYbz4krlJNdm51KNfWBOqpvAurX-VPuhWaMp5LhwDVWvBzDd6bzw4_jp1"/>
+</div>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary-container text-on-primary-container p-2 rounded-full shadow-lg border-2 border-surface">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<h2 class="font-headline font-extrabold text-3xl tracking-tight text-on-surface mb-1">Alex Miller</h2>
+<p class="font-label text-xs uppercase tracking-[0.15em] text-outline font-semibold">Member since 2024</p>
+</section>
+<!-- Bento Settings Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- My Goal Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hydro-shadow flex flex-col justify-between aspect-square md:aspect-auto">
+<div>
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold block mb-4">My Goal</span>
+<h3 class="font-headline text-4xl font-bold text-on-surface">2000<span class="text-lg font-medium text-outline ml-1">ml</span></h3>
+</div>
+<button class="mt-6 flex items-center justify-between w-full py-3 px-4 bg-surface-container-low rounded-xl group transition-all hover:bg-surface-container-high">
+<span class="font-medium text-sm">Edit Daily Goal</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Personal Details Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hydro-shadow">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold block mb-4">Personal Details</span>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="weight">weight</span>
+<span class="text-sm font-medium">Weight</span>
+</div>
+<span class="text-sm font-bold">75 kg</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="exercise">exercise</span>
+<span class="text-sm font-medium">Activity</span>
+</div>
+<span class="text-sm font-bold">Active</span>
+</div>
+</div>
+</div>
+<!-- Unit Preference Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hydro-shadow md:col-span-2">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold block mb-1">Preferences</span>
+<h3 class="font-headline font-bold text-lg">Unit System</h3>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-full w-40">
+<button class="flex-1 py-2 text-xs font-bold rounded-full bg-primary text-on-primary">ML</button>
+<button class="flex-1 py-2 text-xs font-bold rounded-full text-outline">OZ</button>
+</div>
+</div>
+</div>
+<!-- Theme Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hydro-shadow md:col-span-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold block mb-4">Appearance</span>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-primary bg-primary-fixed/20">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+<span class="text-[11px] font-bold uppercase tracking-wider">Light</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-transparent bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-outline">Dark</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-transparent bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="settings_brightness">settings_brightness</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-outline">System</span>
+</button>
+</div>
+</div>
+<!-- Privacy Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg hydro-shadow md:col-span-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold block mb-4">Privacy &amp; Data</span>
+<div class="space-y-2">
+<button class="flex items-center justify-between w-full py-4 px-2 hover:bg-surface-container-low rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="download">download</span>
+<span class="font-medium text-sm">Export My Data</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between w-full py-4 px-2 hover:bg-error-container/20 rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error" data-icon="delete_forever">delete_forever</span>
+<span class="font-medium text-sm text-error">Delete Account &amp; Data</span>
+</div>
+<span class="material-symbols-outlined text-error" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sign Out Button -->
+<div class="mt-12 px-6">
+<button class="w-full py-5 rounded-xl bg-error-container text-on-error-container font-headline font-bold text-lg tracking-tight hover:brightness-95 transition-all active:scale-95">
+                Sign Out
+            </button>
+<p class="text-center mt-6 text-outline-variant text-[11px] font-medium tracking-widest uppercase">Version 2.4.0 (Build 82)</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,97,149,0.05)] rounded-t-[3rem]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#006195] dark:hover:text-sky-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home_app_logo">home_app_logo</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest">Home</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#006195] dark:hover:text-sky-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="equalizer">equalizer</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest">Stats</span>
+</a>
+<!-- Reminders -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#006195] dark:hover:text-sky-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="notifications_active">notifications_active</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest">Reminders</span>
+</a>
+<!-- Profile (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#cde5ff]/60 dark:bg-sky-900/40 text-[#006195] dark:text-sky-200 rounded-full px-5 py-2 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-[11px] uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>
