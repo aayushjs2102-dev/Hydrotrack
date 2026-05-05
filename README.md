@@ -1,17 +1,18 @@
-# hydro_track
+# HydroTrack
 
-A new Flutter project.
+HydroTrack is a Flutter application designed to help users track their daily water intake, maintain healthy hydration habits, and set achievable goals. It features a smart notification system for hydration reminders, goal-based alerts, and streak milestones to encourage consistent water consumption.
+
+## Features
+- **Water Tracking**: Easily log daily water intake.
+- **Smart Notifications**: Receive timely, non-intrusive reminders to stay hydrated.
+- **Goal Setting**: Set and adjust daily hydration goals.
+- **Analytics & Streaks**: View hydration history, streaks, and progress.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+To run this project locally, ensure you have the Flutter SDK installed.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Clone the repository
+2. Run `flutter pub get` to install dependencies
+3. Connect a device or start an emulator
+4. Run `flutter run` to launch the application
